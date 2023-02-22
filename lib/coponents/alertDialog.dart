@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:vidalossa/utils/custum_theme.dart';
 
 Future showAlertDialog(
   BuildContext context, {
@@ -28,7 +27,7 @@ Future showAlertDialog(
           actions: [
             if (cancelActionText != null)
               TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
+                onPressed: () => Navigator.of(context).pop(false),
                 child: Text(cancelActionText),
               ),
             TextButton(
