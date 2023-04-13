@@ -10,6 +10,7 @@ import 'package:vidalossa/utils/custum_theme.dart';
 import '../../auth/appState.dart';
 import '../../coponents/alertDialog.dart';
 import '../chart/chart_view.dart';
+import '../chat/chat_screen.dart';
 
 class BaseApp extends StatefulWidget {
   const BaseApp({
@@ -77,9 +78,13 @@ class _BaseAppState extends State<BaseApp> {
             appBar: AppBar(
               leading: IconButton(
                   onPressed: () {
-                    _confirmSignOut(context);
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (builder) => ChatScreen()));
                   },
-                  icon: Icon(Icons.logout)),
+                  icon: Icon(
+                    Icons.message,
+                    color: Colors.black,
+                  )),
               title: Image.asset(
                   "assets/images/LogoSample_ByTailorBrands-removebg-preview (1).png"),
               centerTitle: true,

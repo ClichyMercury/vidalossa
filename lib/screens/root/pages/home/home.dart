@@ -21,7 +21,6 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: CustumTheme.BgightTeal,
       body: Padding(
@@ -177,7 +176,9 @@ class Home extends StatelessWidget {
                 btnColor: CustumTheme.Teal,
                 loading: false,
               ),
-              Container(height: 80),
+              SizedBox(
+                height: 350,
+              )
             ],
           ),
         ),

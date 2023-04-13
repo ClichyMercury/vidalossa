@@ -27,7 +27,6 @@ class _ProfileState extends State<Profile> {
     final email = user.email;
     final photoUrl = user.photoURL;
 
-
     Future<void> _signOut() async {
       try {
         setState(() => _isLoading = true);
@@ -127,6 +126,9 @@ class _ProfileState extends State<Profile> {
               text: "L O G O U T ",
               btnColor: Colors.orange,
               loading: _isLoading,
+            ),
+            SizedBox(
+              height: 350,
             )
           ],
         ),
