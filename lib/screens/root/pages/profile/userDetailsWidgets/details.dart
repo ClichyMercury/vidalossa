@@ -98,7 +98,75 @@ class _SettingsFormState extends State<SettingsForm> {
                   AsyncSnapshot<DocumentSnapshot> snapshot) {
                 if (!snapshot.hasData) {
                   return const Center(child: Loader());
+                } else {
+                  if (!snapshot.data!.exists) {
+                    return Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Text(
+                            "Add Details",
+                            style: TextStyle(color: Colors.black, fontSize: 35),
+                          ),
+                        ),
+                        SizedBox(height: 25),
+                        TextFormField(
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
+                          autocorrect: false,
+                          textAlignVertical: TextAlignVertical.center,
+                          textAlign: TextAlign.start,
+                          obscureText: false,
+                          controller: _phoneNumberController,
+                          decoration: InputDecoration(
+                            floatingLabelBehavior: FloatingLabelBehavior.auto,
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.0)),
+                            hintTextDirection: TextDirection.ltr,
+                            labelText: 'Phone numbers',
+                          ),
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Enter your phone number please. !!';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 10),
+                        TextFormField(
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.done,
+                          autocorrect: false,
+                          textAlignVertical: TextAlignVertical.center,
+                          textAlign: TextAlign.start,
+                          obscureText: false,
+                          controller: _birthdayController,
+                          decoration: InputDecoration(
+                            labelText: 'Birthday',
+                            floatingLabelBehavior: FloatingLabelBehavior.auto,
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.0)),
+                            hintTextDirection: TextDirection.ltr,
+                          ),
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Enter your Birthday please. !!';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 15),
+                        Mainbutton(
+                          onTap: _saveSettings,
+                          text: "Submit",
+                          btnColor: Colors.teal,
+                          loading: _isLoading,
+                        ),
+                      ],
+                    );
+                  }
                 }
+
                 Map<String, dynamic> data =
                     snapshot.data!.data() as Map<String, dynamic>;
                 return Column(
