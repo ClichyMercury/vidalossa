@@ -125,10 +125,10 @@ class _UserDetailsState extends State<UserDetails> {
                 runSpacing: 15,
                 children: const [
                   InsuranceCard(
-                    data: "changes Password",
+                    data: "Change Password",
                   ),
                   InsuranceCard(
-                    data: "Delete account",
+                    data: "Infos",
                   )
                 ],
               ),

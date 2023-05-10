@@ -7,20 +7,20 @@ class OptionsProfile extends StatelessWidget {
     super.key,
     required this.icon,
     required this.data,
-    /* required this.touch */
+    required this.touch
   });
 
   final IconData icon;
   final String data;
-  /* final Widget touch; */
+  final Widget touch;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      /* onTap: () {
+      onTap: () {
         Navigator.push(
             context, MaterialPageRoute(builder: (builder) => touch));
-      }, */
+      },
       child: Container(
         height: 70,
         width: MediaQuery.of(context).size.width,

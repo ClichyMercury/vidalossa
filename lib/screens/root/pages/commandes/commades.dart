@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import 'package:geolocator/geolocator.dart';
 import "package:flutter_map/flutter_map.dart";
 import "package:latlong2/latlong.dart";
 import "package:http/http.dart" as http;
@@ -12,18 +13,34 @@ class Commandes extends StatefulWidget {
 class _CommandesState extends State<Commandes> {
   final String apiKey = "VOTRE_CLE_TOMTOM";
 
+  double longitude = 5.343924;
+  double latitude = -4.0645722;
+  LatLng tomtomHQ = new LatLng(5.343924, -4.0645722);
+
+  void getLocation() async {
+    await Geolocator.checkPermission();
+    await Geolocator.requestPermission();
+    Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high);
+    print("#############");
+    print(position);
+    setState(() {
+      longitude = position.longitude;
+      latitude = position.latitude;
+      tomtomHQ = new LatLng(longitude, latitude);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final LatLng tomtomHQ = new LatLng(5.4011252, -3.9575344);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "hauOOra",
       home: Scaffold(
         body: Center(
             child: Stack(
           children: <Widget>[
             FlutterMap(
-              options: MapOptions(center: tomtomHQ, zoom: 13.0),
+              options: MapOptions(center: tomtomHQ, zoom: 15.0),
               layers: [
                 new TileLayerOptions(
                   urlTemplate: "https://api.tomtom.com/map/1/tile/basic/main/"
@@ -35,7 +52,7 @@ class _CommandesState extends State<Commandes> {
                     new Marker(
                       width: 40.0,
                       height: 40.0,
-                      point: new LatLng(5.4011252, -3.9575344),
+                      point: new LatLng(latitude, longitude),
                       builder: (BuildContext context) => const Icon(
                           Icons.location_on,
                           size: 40.0,
@@ -55,6 +72,14 @@ class _CommandesState extends State<Commandes> {
                 ))
           ],
         )),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            getLocation();
+          },
+          backgroundColor: Colors.teal,
+          child: const Icon(Icons.navigation),
+        ),
       ),
     );
   }

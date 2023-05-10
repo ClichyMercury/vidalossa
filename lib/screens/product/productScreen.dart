@@ -28,18 +28,12 @@ class _ProductScreenState extends State<ProductScreen> {
     });
   }
 
-/*   void whatsAppOpen() async {
-    await FlutterLaunch.launchWhatsapp(
-        phone: "+2550788571346",
-        message: "Bonjour J'ai vu votre annonce sur Vidalossa App ");
-  } */
-
   openwhatsapp() async {
-    var whatsapp = "+2250788571346";
+    var whatsapp = "+2250101214200";
     final Uri whatsappURl_android = Uri.parse(
-        "https://wa.me/$whatsapp?text=${Uri.parse("Bonjour J'ai vu votre annonce sur Vidalossa App ")}");
+        "https://wa.me/$whatsapp?text=${Uri.parse("Bonjour J'ai vu votre annonce sur Vidalossa et je voudrais passer commande !")}");
     final Uri whatappURL_ios = Uri.parse(
-        "https://wa.me/$whatsapp?text=${Uri.parse("Bonjour J'ai vu votre annonce sur Vidalossa App ")}");
+        "https://wa.me/$whatsapp?text=${Uri.parse("Bonjour J'ai vu votre annonce sur Vidalossa et je voudrais passer commande !")}");
     if (Platform.isIOS) {
       // for iOS phone only
       if (await canLaunchUrl(whatappURL_ios)) {
@@ -49,7 +43,6 @@ class _ProductScreenState extends State<ProductScreen> {
             .showSnackBar(SnackBar(content: new Text("whatsapp no installed")));
       }
     } else {
-      // android , web
       if (await canLaunchUrl(
         whatsappURl_android,
       )) {

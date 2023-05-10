@@ -40,14 +40,14 @@ class CategoryItems extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: (() {
-              /* Navigator.push(
+              Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (BuildContext context) {
                     return ontap!;
                   },
                 ),
-              ); */
+              );
             }),
             child: Container(
               height: height,

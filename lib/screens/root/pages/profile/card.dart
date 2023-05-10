@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 
 class InsuranceCard extends StatelessWidget {
@@ -14,11 +15,10 @@ class InsuranceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        /*    Navigator.push(
+            Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => touch),
-          ) */
-        ;
+            MaterialPageRoute(builder: (context) => SettingsForm()),
+          );
       },
       child: Container(
         padding: EdgeInsets.all(15),

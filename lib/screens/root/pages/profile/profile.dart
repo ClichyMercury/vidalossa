@@ -66,39 +66,31 @@ class _ProfileState extends State<Profile> {
                   height: 100,
                   width: 100,
                   child: CircleAvatar(
-                    backgroundImage: /* AssetImage(
-                        "assets/images/rdj.jpeg"), */
-                        NetworkImage('${photoUrl}'),
+                    backgroundImage: NetworkImage('${photoUrl}'),
                     radius: 100,
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (builder) => UserDetails()));
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(10),
-                    height: 65,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '${name}',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.black),
-                        ),
-                        Text(
-                          '${email}',
-                          style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black),
-                        ),
-                      ],
-                    ),
+                Container(
+                  padding: EdgeInsets.all(10),
+                  height: 65,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '${name}',
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.black),
+                      ),
+                      Text(
+                        '${email}',
+                        style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -109,12 +101,31 @@ class _ProfileState extends State<Profile> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  OptionsProfile(icon: Icons.email, data: "Reception box"),
-                  OptionsProfile(icon: Icons.note_add, data: "Reviews"),
-                  OptionsProfile(icon: Icons.card_giftcard, data: "Discount"),
-                  OptionsProfile(icon: Icons.favorite, data: "Favorites"),
                   OptionsProfile(
-                      icon: Icons.business_rounded, data: "Foolowed sellers"),
+                    icon: Icons.person,
+                    data: "Your account",
+                    touch: UserDetails(),
+                  ),
+                  OptionsProfile(
+                    icon: Icons.email,
+                    data: "Reception box",
+                    touch: UserDetails(),
+                  ),
+                  OptionsProfile(
+                    icon: Icons.note_add,
+                    data: "Reviews",
+                    touch: UserDetails(),
+                  ),
+                  OptionsProfile(
+                    icon: Icons.card_giftcard,
+                    data: "Discount",
+                    touch: UserDetails(),
+                  ),
+                  OptionsProfile(
+                    icon: Icons.favorite,
+                    data: "Favorites",
+                    touch: UserDetails(),
+                  ),
                 ],
               ),
             ),
