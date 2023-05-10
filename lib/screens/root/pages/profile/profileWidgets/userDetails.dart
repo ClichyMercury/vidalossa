@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/address.dart';
-import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/changePassword.dart';
 import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.dart';
-import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/infosView.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
 import '../../../../../coponents/alertDialog.dart';
@@ -24,7 +22,6 @@ class _UserDetailsState extends State<UserDetails> {
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
 
-    // Name, email address, and profile photo URL
     final name = user!.displayName;
     final email = user.email;
     final photoUrl = user.photoURL;
@@ -131,21 +128,6 @@ class _UserDetailsState extends State<UserDetails> {
                 ],
               ),
               SizedBox(height: 15),
-              Wrap(
-                spacing: 10,
-                runSpacing: 15,
-                children: [
-                  InsuranceCard(
-                    data: "Change Password",
-                    touch: ChangePasswordView(),
-                  ),
-                  InsuranceCard(
-                    data: "Infos",
-                    touch: InfosView(),
-                  )
-                ],
-              ),
-              SizedBox(height: 15),
               Mainbutton(
                 onTap: () {
                   _confirmDeleteAccount(context);
@@ -153,6 +135,25 @@ class _UserDetailsState extends State<UserDetails> {
                 text: "Delete account",
                 btnColor: Colors.red,
                 loading: _isLoading,
+              ),
+              SizedBox(height: 25),
+              Container(
+                height: 300,
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 25),
+                child: Column(
+                  children: [
+                    Image.asset(
+                        'assets/images/f2684710-1dea-45e9-99a7-91fe7dd0c4dc-removebg-preview copie.png'),
+                    Text(
+                      "Copyright ©2023, All Right Reserved",
+                      style: TextStyle(color: Colors.black, fontSize: 15),
+                    ),
+                    Text(
+                      "Powered By GS Enterprises Inc.",
+                      style: TextStyle(color: Colors.black, fontSize: 15),
+                    ),
+                  ],
+                ),
               )
             ],
           ),
