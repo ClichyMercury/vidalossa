@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 
 class InsuranceCard extends StatelessWidget {
   final String data;
-  //final Widget touch;
+  final Widget touch;
   const InsuranceCard({
     super.key,
     required this.data,
-    //required this.touch
+    required this.touch
   });
 
   @override
@@ -17,7 +16,7 @@ class InsuranceCard extends StatelessWidget {
       onTap: () {
             Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => SettingsForm()),
+            MaterialPageRoute(builder: (context) => touch ),
           );
       },
       child: Container(

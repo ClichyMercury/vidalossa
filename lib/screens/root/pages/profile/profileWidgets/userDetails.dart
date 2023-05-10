@@ -1,9 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/address.dart';
+import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/changePassword.dart';
+import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.dart';
+import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/infosView.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
-import '../../../../coponents/alertDialog.dart';
-import 'card.dart';
+import '../../../../../coponents/alertDialog.dart';
+import '../../../../connection/connection_page.dart';
+import '../card.dart';
 
 bool _isLoading = false;
 
@@ -44,7 +49,11 @@ class _UserDetailsState extends State<UserDetails> {
         defaultActionText: "DELETE",
       );
       if (didRequestSignOut == true) {
-        _deleteAccount();
+        await _deleteAccount();
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => ConnectionPage()),
+        );
       }
     }
 
@@ -110,12 +119,14 @@ class _UserDetailsState extends State<UserDetails> {
               Wrap(
                 spacing: 10,
                 runSpacing: 15,
-                children: const [
+                children: [
                   InsuranceCard(
                     data: "Details",
+                    touch: SettingsForm(),
                   ),
                   InsuranceCard(
                     data: "Address",
+                    touch: adressForm(),
                   )
                 ],
               ),
@@ -123,12 +134,14 @@ class _UserDetailsState extends State<UserDetails> {
               Wrap(
                 spacing: 10,
                 runSpacing: 15,
-                children: const [
+                children: [
                   InsuranceCard(
                     data: "Change Password",
+                    touch: ChangePasswordView(),
                   ),
                   InsuranceCard(
                     data: "Infos",
+                    touch: InfosView(),
                   )
                 ],
               ),

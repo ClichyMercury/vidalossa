@@ -18,4 +18,19 @@ class databaseManager {
       return null;
     }
   }
+
+  Future getUserAddress() async {
+    List settings = [];
+    try {
+      await FirebaseFirestore.instance
+          .collection('userAddress')
+          .doc(user!.uid)
+          .get()
+          .then((value) {});
+      return settings;
+    } catch (e) {
+      print(e.toString());
+      return null;
+    }
+  }
 }

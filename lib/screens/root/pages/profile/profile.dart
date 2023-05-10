@@ -1,7 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:vidalossa/screens/root/pages/profile/userDetails.dart';
+import 'package:vidalossa/screens/root/pages/profile/profileWidgets/Discount.dart';
+import 'package:vidalossa/screens/root/pages/profile/profileWidgets/Favorites.dart';
+import 'package:vidalossa/screens/root/pages/profile/profileWidgets/notifications.dart';
+import 'package:vidalossa/screens/root/pages/profile/profileWidgets/reviews.dart';
+import 'package:vidalossa/screens/root/pages/profile/profileWidgets/userDetails.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../../../auth/appState.dart';
 import '../../../../coponents/alertDialog.dart';
@@ -108,23 +112,23 @@ class _ProfileState extends State<Profile> {
                   ),
                   OptionsProfile(
                     icon: Icons.email,
-                    data: "Reception box",
-                    touch: UserDetails(),
+                    data: "Notifications",
+                    touch: Notifications(),
                   ),
                   OptionsProfile(
                     icon: Icons.note_add,
                     data: "Reviews",
-                    touch: UserDetails(),
+                    touch: Reviews(),
                   ),
                   OptionsProfile(
                     icon: Icons.card_giftcard,
                     data: "Discount",
-                    touch: UserDetails(),
+                    touch: Discount(),
                   ),
                   OptionsProfile(
                     icon: Icons.favorite,
                     data: "Favorites",
-                    touch: UserDetails(),
+                    touch: Favorites(),
                   ),
                 ],
               ),
