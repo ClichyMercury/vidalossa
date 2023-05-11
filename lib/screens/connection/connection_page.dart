@@ -125,40 +125,14 @@ class _ConnectionPageState extends State<ConnectionPage> {
               "or",
               style: TextStyle(fontSize: 17),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 15, 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () => _signInWithGoogle(context),
-                    child: SizedBox(
-                      height: 80,
-                      width: 80,
-                      child: Image.asset("assets/images/Google.png"),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: 50,
-                      width: 50,
-                      padding: const EdgeInsets.fromLTRB(0, 0, 10, 10),
-                      child: Image.asset("assets/images/apple.png"),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: 60,
-                      width: 60,
-                      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                      child: Image.asset("assets/images/facebook.png"),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            SizedBox(height: 20.5),
+            Mainbutton(
+                image: "Google.png",
+                btnColor: CustumTheme.lightTeal,
+                loading: _isLoading,
+                onTap: () => _signInWithGoogle(context),
+                text: 'Google'),
+            SizedBox(height: 20.5),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

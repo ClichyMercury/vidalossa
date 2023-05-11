@@ -5,6 +5,7 @@ import '../../../../models/firestore.dart';
 import '../../../../models/product.dart';
 import '../../../../utils/custum_theme.dart';
 import '../../../chart/chart_view.dart';
+import '../../../chat/chat_screen.dart';
 import '../../../product/productScreen.dart';
 
 class ViewAll extends StatefulWidget {
@@ -26,13 +27,24 @@ class _ViewAllState extends State<ViewAll> {
   @override
   Widget build(BuildContext context) {
     onCardPressed(Product product) {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (builder) => ProductScreen(product: product)));
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (builder) => ProductScreen(product: product)));
     }
 
     return Scaffold(
       backgroundColor: CustumTheme.BgightTeal,
       appBar: AppBar(
+        leading: IconButton(
+            onPressed: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (builder) => ChatScreen()));
+            },
+            icon: Icon(
+              Icons.message,
+              color: Colors.black,
+            )),
         title: Image.asset(
             "assets/images/LogoSample_ByTailorBrands-removebg-preview (1).png"),
         centerTitle: true,

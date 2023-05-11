@@ -4,6 +4,7 @@ import "package:flutter_map/flutter_map.dart";
 import "package:latlong2/latlong.dart";
 import "package:http/http.dart" as http;
 import "dart:convert" as convert;
+import 'dart:async';
 
 class Commandes extends StatefulWidget {
   @override
@@ -12,10 +13,11 @@ class Commandes extends StatefulWidget {
 
 class _CommandesState extends State<Commandes> {
   final String apiKey = "VOTRE_CLE_TOMTOM";
-
-  double longitude = 5.343924;
-  double latitude = -4.0645722;
-  LatLng tomtomHQ = new LatLng(5.343924, -4.0645722);
+  late StreamSubscription<Position> subscription;
+  //Stream<Position> listener = positionListener();
+  double longitude = 5.352299;
+  double latitude = -3.983548;
+  LatLng tomtomHQ = new LatLng(5.352299, -3.983548);
 
   void getLocation() async {
     await Geolocator.checkPermission();
@@ -31,6 +33,14 @@ class _CommandesState extends State<Commandes> {
     });
   }
 
+  Stream<Position> positionListener() {
+    const accuracy = LocationAccuracy.high;
+    const distance = 10;
+    const LocationSettings locationSettings =
+        LocationSettings(accuracy: accuracy, distanceFilter: distance);
+    return Geolocator.getPositionStream(locationSettings: locationSettings);
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -40,19 +50,21 @@ class _CommandesState extends State<Commandes> {
             child: Stack(
           children: <Widget>[
             FlutterMap(
-              options: MapOptions(center: tomtomHQ, zoom: 15.0),
+              options: MapOptions(center: tomtomHQ, zoom: 10.5),
               layers: [
-                new TileLayerOptions(
+                TileLayerOptions(
                   urlTemplate: "https://api.tomtom.com/map/1/tile/basic/main/"
                       "{z}/{x}/{y}.png?key=VOTRE_CLE_TOMTOM",
                   additionalOptions: {"apiKey": apiKey},
                 ),
-                new MarkerLayerOptions(
+                MarkerLayerOptions(
                   markers: [
-                    new Marker(
+                    Marker(
+                      rotateAlignment: Alignment.center,
+                      rotate: true,
                       width: 40.0,
                       height: 40.0,
-                      point: new LatLng(latitude, longitude),
+                      point: LatLng(latitude, longitude),
                       builder: (BuildContext context) => const Icon(
                           Icons.location_on,
                           size: 40.0,
@@ -78,7 +90,10 @@ class _CommandesState extends State<Commandes> {
             getLocation();
           },
           backgroundColor: Colors.teal,
-          child: const Icon(Icons.navigation),
+          child: const Icon(
+            Icons.location_on,
+            color: Colors.black,
+          ),
         ),
       ),
     );

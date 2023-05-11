@@ -95,15 +95,19 @@ class Home extends StatelessWidget {
                     children: [
                       ScrollList(
                         string: "Phones",
+                        touch: ViewAll(),
                       ),
                       ScrollList(
                         string: "Electronics",
+                        touch: ViewAll(),
                       ),
                       ScrollList(
                         string: "Men Style",
+                        touch: ViewAll(),
                       ),
                       ScrollList(
                         string: "Sport Articles",
+                        touch: ViewAll(),
                       ),
                     ],
                   )
@@ -118,17 +122,7 @@ class Home extends StatelessWidget {
                       "Popular",
                       style: TextStyle(color: Colors.black, fontSize: 20),
                     ),
-                    TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (builder) => const ViewAll()));
-                        },
-                        child: Text(
-                          'View all',
-                          style: TextStyle(color: Colors.black, fontSize: 20),
-                        ))
+                    TextButton(onPressed: () {}, child: Text(''))
                   ],
                 ),
               ),

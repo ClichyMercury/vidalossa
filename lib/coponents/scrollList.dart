@@ -5,20 +5,17 @@ class ScrollList extends StatelessWidget {
   const ScrollList({
     super.key,
     required this.string,
-    //required this.touch,
+    required this.touch,
   });
 
   final String string;
-  //final Widget touch;
+  final Widget touch;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        /*  Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (builder) => touch )); */
+        Navigator.push(context, MaterialPageRoute(builder: (builder) => touch));
       },
       child: Container(
         margin: EdgeInsets.all(5),
