@@ -5,10 +5,14 @@ import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.
 import 'package:vidalossa/utils/custum_theme.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
 import '../../../../../coponents/alertDialog.dart';
-import '../../../../connection/connection_page.dart';
+/* import '../../../../connection/connection_page.dart'; */
 import '../card.dart';
 
 bool _isLoading = false;
+
+/* lors de la deconnection on a un probleme en effet , la page est detruite et nous avons 
+plus accès a l'application ; ici nous allons faire une redirection vers la page de conncetion
+pour si lon a envie recreer un nouveau compte */
 
 class UserDetails extends StatefulWidget {
   const UserDetails({super.key});
@@ -46,11 +50,11 @@ class _UserDetailsState extends State<UserDetails> {
         defaultActionText: "DELETE",
       );
       if (didRequestSignOut == true) {
-        await _deleteAccount();
-        await Navigator.push(
+/*         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => ConnectionPage()),
-        );
+        ); */
+        _deleteAccount();
       }
     }
 

@@ -1,7 +1,23 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
+import 'package:vidalossa/models/cart.dart';
 import 'package:vidalossa/screens/chart/list_card.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
+import '../../coponents/loader.dart';
+import '../../models/firestore.dart';
+import '../../models/product.dart';
+import '../product/productScreen.dart';
+
+/* les images des elements du panier ne sont pas definis dans le modele.
+au fait les seules elements presents dans la Bd sont le nombre de produits commandés
+et l'!d du produit. lors de la recuperation, seule ces derniers sont retournés.
+Ici la solution sera de fixer ce bug en integrant dans l'ajour les elements manquants */
+
+/*******************/
+
+/* Aussi faudra definir la codition if quand le panier est vide. en effet celui ci 
+retourne une erreur lorque son utulisateur n'a encore rien prevu commander */
 
 class ChartView extends StatefulWidget {
   const ChartView({super.key});
@@ -12,8 +28,25 @@ class ChartView extends StatefulWidget {
 
 class _ChartViewState extends State<ChartView> {
   final carts = [1, 2];
+  final user = FirebaseAuth.instance.currentUser;
+
+  Future<List<Cart>>? cart;
+
+  @override
+  void initState() {
+    cart = FirestoreUtil.getCart(user);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
+    onCardPressed(Product product) {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (builder) => ProductScreen(product: product)));
+    }
+
     return Scaffold(
       backgroundColor: CustumTheme.BgightTeal,
       appBar: AppBar(
@@ -30,67 +63,89 @@ class _ChartViewState extends State<ChartView> {
           },
         ),
         title: Text(
-          "Chart",
+          "Cart",
           style: TextStyle(
               color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),
         ),
       ),
-      body: SingleChildScrollView(
-          child: Column(
-        children: [
-          ListView.builder(
-            scrollDirection: Axis.vertical,
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(vertical: 30),
-            itemCount: carts.length,
-            itemBuilder: (context, index) {
-              return ListCard();
-            },
-          ),
-          priceFooter(),
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
-            child: Mainbutton(
-              onTap: () {},
-              text: "CHECKOUT",
-              btnColor: CustumTheme.Teal,
-              loading: false,
-            ),
-          )
-        ],
-      )),
-    );
-  }
-
-  priceFooter() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 30),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Divider(
-            height: 2,
-            color: CustumTheme.grey,
-            thickness: 2,
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 20),
-            child: Row(
-              children: [
-                Text(
-                  "Total : ",
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-                ),
-                const Spacer(),
-                Text(
-                  "Price(USD)",
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-                ),
-              ],
-            ),
-          )
-        ],
+      body: FutureBuilder<List<Cart>>(
+        future: cart,
+        builder: (context, AsyncSnapshot<List<Cart>> snapshot) {
+          if (snapshot.hasData && snapshot.data != null) {
+            return SingleChildScrollView(
+              child: Column(
+                children: [
+                  ListView.builder(
+                    scrollDirection: Axis.vertical,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.symmetric(vertical: 30),
+                    itemCount: carts.length,
+                    itemBuilder: (context, index) {
+                      return ListCard(
+                        cart: snapshot.data![index],
+                        onpressed: () {
+                          onCardPressed(snapshot.data![index]);
+                        },
+                      );
+                    },
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 30),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Divider(
+                          height: 2,
+                          color: CustumTheme.grey,
+                          thickness: 2,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 20),
+                          child: Row(
+                            children: [
+                              Text(
+                                "Total : ",
+                                style: TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.bold),
+                              ),
+                              const Spacer(),
+                              Text(
+                                "${FirestoreUtil.getCartTotal(snapshot.data!).toString()} (USD)",
+                                style: TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.bold),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                    child: Mainbutton(
+                      onTap: () {},
+                      text: "CHECKOUT",
+                      btnColor: CustumTheme.Teal,
+                      loading: false,
+                    ),
+                  )
+                ],
+              ),
+            );
+          } else if (snapshot.data != null && snapshot.data!.isEmpty) {
+            return const Center(
+              child: Icon(
+                Icons.add_shopping_cart_sharp,
+                color: Colors.teal,
+                size: 150,
+              ),
+            );
+          }
+          return const Center(
+            child: Loader(),
+          );
+        },
       ),
     );
   }
