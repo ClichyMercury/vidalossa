@@ -16,9 +16,6 @@ Ici la solution sera de fixer ce bug en integrant dans l'ajour les elements manq
 
 /*******************/
 
-/* Aussi faudra definir la codition if quand le panier est vide. en effet celui ci 
-retourne une erreur lorque son utulisateur n'a encore rien prevu commander */
-
 class ChartView extends StatefulWidget {
   const ChartView({super.key});
 
@@ -71,11 +68,11 @@ class _ChartViewState extends State<ChartView> {
       body: FutureBuilder<List<Cart>>(
         future: cart,
         builder: (context, AsyncSnapshot<List<Cart>> snapshot) {
-          if (!snapshot.hasData) {
+          if (snapshot.data != null && snapshot.data!.isEmpty) {
             return Center(
                 child: Icon(
               Icons.add_shopping_cart,
-              size: 40,
+              size: 75,
               color: CustumTheme.lightTeal,
             ));
           } else {
