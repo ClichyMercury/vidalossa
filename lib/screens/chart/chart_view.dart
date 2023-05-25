@@ -71,76 +71,80 @@ class _ChartViewState extends State<ChartView> {
       body: FutureBuilder<List<Cart>>(
         future: cart,
         builder: (context, AsyncSnapshot<List<Cart>> snapshot) {
-          if (snapshot.hasData && snapshot.data != null) {
-            return SingleChildScrollView(
-              child: Column(
-                children: [
-                  ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    padding: EdgeInsets.symmetric(vertical: 30),
-                    itemCount: carts.length,
-                    itemBuilder: (context, index) {
-                      return ListCard(
-                        cart: snapshot.data![index],
-                        onpressed: () {
-                          onCardPressed(snapshot.data![index]);
-                        },
-                      );
-                    },
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 30),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Divider(
-                          height: 2,
-                          color: CustumTheme.grey,
-                          thickness: 2,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 20),
-                          child: Row(
-                            children: [
-                              Text(
-                                "Total : ",
-                                style: TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.bold),
-                              ),
-                              const Spacer(),
-                              Text(
-                                "${FirestoreUtil.getCartTotal(snapshot.data!).toString()} (USD)",
-                                style: TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.bold),
-                              ),
-                            ],
+          if (!snapshot.hasData) {
+            return Center(
+                child: Icon(
+              Icons.add_shopping_cart,
+              size: 40,
+              color: CustumTheme.lightTeal,
+            ));
+          } else {
+            if (snapshot.hasData && snapshot.data != null) {
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    ListView.builder(
+                      scrollDirection: Axis.vertical,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.symmetric(vertical: 30),
+                      itemCount: carts.length,
+                      itemBuilder: (context, index) {
+                        return ListCard(
+                          cart: snapshot.data![index],
+                          onpressed: () {
+                            onCardPressed(snapshot.data![index]);
+                          },
+                        );
+                      },
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Divider(
+                            height: 2,
+                            color: CustumTheme.grey,
+                            thickness: 2,
                           ),
-                        )
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.only(top: 20),
+                            child: Row(
+                              children: [
+                                Text(
+                                  "Total : ",
+                                  style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const Spacer(),
+                                Text(
+                                  "${FirestoreUtil.getCartTotal(snapshot.data!).toString()} (USD)",
+                                  style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
-                    child: Mainbutton(
-                      onTap: () {},
-                      text: "CHECKOUT",
-                      btnColor: CustumTheme.Teal,
-                      loading: false,
-                    ),
-                  )
-                ],
-              ),
-            );
-          } else if (snapshot.data != null && snapshot.data!.isEmpty) {
-            return const Center(
-              child: Icon(
-                Icons.add_shopping_cart_sharp,
-                color: Colors.teal,
-                size: 150,
-              ),
-            );
+                    Container(
+                      padding:
+                          EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                      child: Mainbutton(
+                        onTap: () {},
+                        text: "CHECKOUT",
+                        btnColor: CustumTheme.Teal,
+                        loading: false,
+                      ),
+                    )
+                  ],
+                ),
+              );
+            }
           }
           return const Center(
             child: Loader(),

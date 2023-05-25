@@ -8,6 +8,13 @@ import 'package:vidalossa/utils/palette.dart';
 import 'auth/appState.dart';
 import 'auth/landing_page.dart';
 import 'firebase_options.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print("Handling a background message: ${message.messageId}");
+}
 
 void main() async {
   // firebase initialaze
@@ -15,6 +22,31 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  NotificationSettings settings = await _firebaseMessaging.requestPermission(
+    alert: true,
+    announcement: true,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
+  await _firebaseMessaging.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+  print("User granted permission :${settings.authorizationStatus}");
+  final fcmToken = await FirebaseMessaging.instance.getToken();
+  print("FCM Token :${fcmToken}");
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    print("Got a message whilt in the foreground");
+    print('onMesage: $message');
+    if (message.notification != null) {
+      print('Message also contained a notification: ${message.notification}');
+    }
+  });
 
   // Strip setup
   final String response =

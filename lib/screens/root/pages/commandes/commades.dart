@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import 'package:geolocator/geolocator.dart';
 import "package:flutter_map/flutter_map.dart";
+import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import "package:latlong2/latlong.dart";
 import "package:http/http.dart" as http;
 import "dart:convert" as convert;
@@ -18,6 +19,9 @@ class _CommandesState extends State<Commandes> {
   double longitude = 5.352299;
   double latitude = -3.983548;
   LatLng tomtomHQ = new LatLng(5.352299, -3.983548);
+
+  double destLong = 5.352275;
+  double destLat = -3.983548;
 
   void getLocation() async {
     await Geolocator.checkPermission();
@@ -66,6 +70,17 @@ class _CommandesState extends State<Commandes> {
                       height: 40.0,
                       point: LatLng(latitude, longitude),
                       builder: (BuildContext context) => const Icon(
+                          LineAwesomeIcons.location_arrow,
+                          size: 40.0,
+                          color: Colors.black),
+                    ),
+                    Marker(
+                      rotateAlignment: Alignment.center,
+                      rotate: true,
+                      width: 40.0,
+                      height: 40.0,
+                      point: LatLng(destLat, destLong),
+                      builder: (BuildContext context) => const Icon(
                           Icons.location_on,
                           size: 40.0,
                           color: Colors.black),
@@ -91,7 +106,7 @@ class _CommandesState extends State<Commandes> {
           },
           backgroundColor: Colors.teal,
           child: const Icon(
-            Icons.location_on,
+            LineAwesomeIcons.search_location,
             color: Colors.black,
           ),
         ),
