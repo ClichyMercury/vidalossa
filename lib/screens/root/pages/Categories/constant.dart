@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../home/viewAll.dart';
+import 'ProductsTypes/baby_articles.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -110,7 +111,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2018/05/12/06/06/onesie-3392524__480.jpg",
     category: "Baby articles",
     discount: 10,
-    page: ViewAll(),
+    page: BabyArticles(),
   ),
   CategoryModal(
     image:

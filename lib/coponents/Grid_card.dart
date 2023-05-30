@@ -52,8 +52,10 @@ class _GridcardState extends State<Gridcard> {
                     padding: EdgeInsets.symmetric(vertical: 4),
                     child: Text(
                       widget.product.title,
-                      style:
-                          TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          overflow: TextOverflow.ellipsis),
                     ),
                   ),
                   Text(

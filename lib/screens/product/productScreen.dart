@@ -127,54 +127,47 @@ class _ProductScreenState extends State<ProductScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(top: 12),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                      Padding(
+                        padding: EdgeInsets.only(top: 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.product.title,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                              softWrap: true,
+                            ),
+                            Text(
+                              widget.product.category,
+                              style: TextStyle(
+                                  color: Colors.grey.shade500, fontSize: 14),
+                            )
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "USD ${widget.product.price}",
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            Row(
                               children: [
+                                Icon(Icons.star, color: Colors.yellow),
                                 Text(
-                                  widget.product.title,
-                                  style:
-                                      Theme.of(context).textTheme.headlineSmall,
-                                ),
-                                Text(
-                                  widget.product.category,
+                                  "4.2 reviews",
                                   style: TextStyle(
                                       color: Colors.grey.shade500,
                                       fontSize: 14),
-                                )
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(top: 16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "USD ${widget.product.price}",
-                                  style:
-                                      Theme.of(context).textTheme.headlineSmall,
                                 ),
-                                Row(
-                                  children: [
-                                    Icon(Icons.star, color: Colors.yellow),
-                                    Text(
-                                      "4.2 reviews",
-                                      style: TextStyle(
-                                          color: Colors.grey.shade500,
-                                          fontSize: 14),
-                                    ),
-                                  ],
-                                )
                               ],
-                            ),
-                          )
-                        ],
-                      ),
+                            )
+                          ],
+                        ),
+                      )
                     ],
                   ),
                 ),
