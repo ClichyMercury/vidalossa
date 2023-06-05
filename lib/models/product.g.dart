@@ -7,12 +7,12 @@ part of 'product.dart';
 // **************************************************************************
 
 Product _$ProductFromJson(Map<String, dynamic> json) => Product(
-      json['title'] as String,
+      json['title'] as String? ?? '',
       json['category'] as String? ?? '',
-      json['description'] as String,
-      json['id'] as String,
-      json['image'] as String,
-      (json['price'] as num).toDouble(),
+      json['description'] as String? ?? '',
+      json['id'] as String? ?? '',
+      json['image'] as String? ?? '',
+      (json['price'] as num? ?? 0).toDouble(),
     );
 
 Map<String, dynamic> _$ProductToJson(Product instance) => <String, dynamic>{

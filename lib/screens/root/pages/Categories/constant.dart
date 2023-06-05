@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../home/viewAll.dart';
 import 'ProductsTypes/baby_articles.dart';
+import 'ProductsTypes/beauty_articles.dart';
+import 'ProductsTypes/car_articles.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -104,7 +106,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2017/07/16/22/22/bath-oil-2510783__480.jpg",
     category: "Beauty",
     discount: 10,
-    page: ViewAll(),
+    page: BeautyArticles(),
   ),
   CategoryModal(
     image:
@@ -153,6 +155,6 @@ final categoryList = [
         'https://cdn.pixabay.com/photo/2016/03/11/02/08/speedometer-1249610__480.jpg',
     category: "Car articles",
     discount: 10,
-    page: ViewAll(),
+    page: CarArticles(),
   ),
 ];
