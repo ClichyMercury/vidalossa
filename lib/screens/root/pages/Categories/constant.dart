@@ -6,6 +6,7 @@ import 'ProductsTypes/car_articles.dart';
 import 'ProductsTypes/electronics.dart';
 import 'ProductsTypes/farmers.dart';
 import 'ProductsTypes/houses.dart';
+import 'ProductsTypes/men_style.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -137,7 +138,7 @@ final categoryList = [
         'https://cdn.pixabay.com/photo/2016/11/29/09/41/bag-1868758__480.jpg',
     category: "Men Style",
     discount: 10,
-    page: ViewAll(),
+    page: MenStyle(),
   ),
   CategoryModal(
     image:
