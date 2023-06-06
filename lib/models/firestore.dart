@@ -182,4 +182,28 @@ class FirestoreUtil {
     }
     return [];
   }
+
+  static Future<List<Product>> getHousesProducts(
+      List<String>? ids) async {
+    try {
+      final productRef = FirebaseFirestore.instance
+          .collection('categories')
+          .doc('houses')
+          .collection('products')
+          .withConverter<Product>(
+              fromFirestore: (snapshot, _) =>
+                  Product.fromJson(snapshot.data()!),
+              toFirestore: (product, _) => product.toJson());
+      QuerySnapshot<Product> productDoc;
+      if (ids != null && ids.isNotEmpty) {
+        productDoc = await productRef.where('id', whereIn: ids).get();
+      } else {
+        productDoc = await productRef.get();
+      }
+      return productDoc.docs.map((e) => e.data()).toList();
+    } on FirebaseException catch (e, stackTrace) {
+      log("Error getting products", stackTrace: stackTrace, error: e);
+    }
+    return [];
+  }
 }

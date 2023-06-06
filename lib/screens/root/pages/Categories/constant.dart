@@ -5,6 +5,7 @@ import 'ProductsTypes/beauty_articles.dart';
 import 'ProductsTypes/car_articles.dart';
 import 'ProductsTypes/electronics.dart';
 import 'ProductsTypes/farmers.dart';
+import 'ProductsTypes/houses.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -87,7 +88,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2015/10/20/18/57/furniture-998265__480.jpg",
     category: "Houses",
     discount: 10,
-    page: ViewAll(),
+    page: Houses(),
   ),
   CategoryModal(
     image:
