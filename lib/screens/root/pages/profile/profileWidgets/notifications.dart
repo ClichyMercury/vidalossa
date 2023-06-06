@@ -15,6 +15,15 @@ class _NotificationsState extends State<Notifications> {
     return Scaffold(
       backgroundColor: CustumTheme.BgightTeal,
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: Colors.black,
+          ),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),

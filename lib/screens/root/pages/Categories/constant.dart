@@ -3,6 +3,7 @@ import '../home/viewAll.dart';
 import 'ProductsTypes/baby_articles.dart';
 import 'ProductsTypes/beauty_articles.dart';
 import 'ProductsTypes/car_articles.dart';
+import 'ProductsTypes/electronics.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -99,7 +100,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2016/11/29/03/42/mic-1867121_1280.jpg",
     category: "Electronics",
     discount: 10,
-    page: ViewAll(),
+    page: Electronics(),
   ),
   CategoryModal(
     image:

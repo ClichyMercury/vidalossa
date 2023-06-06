@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
-import 'package:vidalossa/coponents/Grid_card.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
-import 'package:vidalossa/screens/product/productScreen.dart';
 import 'package:vidalossa/screens/root/pages/home/promotion.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
-import '../../../../coponents/loader.dart';
 import '../../../../models/product.dart';
+import '../Categories/ProductsTypes/electronics.dart';
 import 'discount.dart';
 import 'viewAll.dart';
 import '../../../../coponents/scrollList.dart';
@@ -99,7 +97,7 @@ class Home extends StatelessWidget {
                       ),
                       ScrollList(
                         string: "Electronics",
-                        touch: ViewAll(),
+                        touch: Electronics(),
                       ),
                       ScrollList(
                         string: "Men Style",
