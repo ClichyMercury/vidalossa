@@ -4,6 +4,7 @@ import 'ProductsTypes/baby_articles.dart';
 import 'ProductsTypes/beauty_articles.dart';
 import 'ProductsTypes/car_articles.dart';
 import 'ProductsTypes/electronics.dart';
+import 'ProductsTypes/farmers.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -121,7 +122,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2014/07/06/17/20/tractor-385681__480.jpg",
     category: "farmers",
     discount: 10,
-    page: ViewAll(),
+    page: Farmers(),
   ),
   CategoryModal(
     image:
