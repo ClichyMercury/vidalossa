@@ -98,9 +98,12 @@ class _ProductScreenState extends State<ProductScreen> {
                     SizedBox(
                       height: 500,
                       width: double.infinity,
-                      child: Image.network(
-                        widget.product.image,
-                        fit: BoxFit.cover,
+                      child: Hero(
+                        tag: widget.product.image,
+                        child: Image.network(
+                          widget.product.image,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     Positioned(

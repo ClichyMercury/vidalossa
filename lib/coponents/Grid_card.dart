@@ -38,9 +38,12 @@ class _GridcardState extends State<Gridcard> {
               flex: 2,
               child: SizedBox(
                 width: double.infinity,
-                child: Image.network(
-                  widget.product.image,
-                  fit: BoxFit.cover,
+                child: Hero(
+                  tag: widget.product.image,
+                  child: Image.network(
+                    widget.product.image,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),

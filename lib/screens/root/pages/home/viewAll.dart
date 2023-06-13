@@ -27,10 +27,7 @@ class _ViewAllState extends State<ViewAll> {
   @override
   Widget build(BuildContext context) {
     onCardPressed(Product product) {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (builder) => ProductScreen(product: product)));
+      Navigator.of(context).push(_createRoute(product));
     }
 
     return Scaffold(
@@ -93,6 +90,26 @@ class _ViewAllState extends State<ViewAll> {
           ),
         ),
       ),
+    );
+  }
+
+  Route _createRoute(Product product) {
+    return PageRouteBuilder(
+      pageBuilder: (context, animation, secondaryAnimation) =>
+          ProductScreen(product: product),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        const begin = Offset(0.0, 3.0);
+        const end = Offset.infinite;
+        const curve = Curves.easeInCirc;
+
+        var tween =
+            Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+
+        return SlideTransition(
+          position: animation.drive(tween),
+          child: child,
+        );
+      },
     );
   }
 }

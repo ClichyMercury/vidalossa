@@ -5,6 +5,7 @@ import 'package:vidalossa/screens/root/pages/home/promotion.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../../../models/product.dart';
 import '../Categories/ProductsTypes/electronics.dart';
+import '../Categories/ProductsTypes/men_style.dart';
 import 'discount.dart';
 import 'viewAll.dart';
 import '../../../../coponents/scrollList.dart';
@@ -101,7 +102,7 @@ class Home extends StatelessWidget {
                       ),
                       ScrollList(
                         string: "Men Style",
-                        touch: ViewAll(),
+                        touch: MenStyle(),
                       ),
                       ScrollList(
                         string: "Sport Articles",
@@ -118,7 +119,7 @@ class Home extends StatelessWidget {
                   children: [
                     Text(
                       "Popular",
-                      style: TextStyle(color: Colors.black, fontSize: 20),
+                 style: TextStyle(color: Colors.black, fontSize: 20),
                     ),
                     TextButton(onPressed: () {}, child: Text(''))
                   ],
