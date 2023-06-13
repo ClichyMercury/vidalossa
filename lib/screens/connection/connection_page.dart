@@ -129,7 +129,7 @@ class _ConnectionPageState extends State<ConnectionPage> {
             Mainbutton(
                 image: "Google.png",
                 btnColor: CustumTheme.lightTeal,
-                loading: _isLoading,
+                loading: false,
                 onTap: () => _signInWithGoogle(context),
                 text: 'Google'),
             SizedBox(height: 20.5),

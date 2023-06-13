@@ -18,6 +18,8 @@ class MenStyle extends StatefulWidget {
 
 class _MenStyleState extends State<MenStyle> {
   Future<List<Product>>? products;
+    final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
+      GlobalKey<RefreshIndicatorState>();
 
   @override
   void initState() {
@@ -63,34 +65,43 @@ class _MenStyleState extends State<MenStyle> {
               ))
         ],
       ),
-      body: Center(
-        child: Expanded(
-          child: FutureBuilder<List<Product>>(
-            future: products,
-            builder: (context, AsyncSnapshot<List<Product>> snapshot) {
-              if (snapshot.hasData && snapshot.data != null) {
-                return GridView.builder(
-                  itemCount: snapshot.data?.length,
-                  padding: EdgeInsets.symmetric(horizontal: 10),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 10),
-                  itemBuilder: (BuildContext context, int index) {
-                    return Gridcard(
-                        product: snapshot.data![index],
-                        index: index,
-                        onpressed: (() {
-                          onCardPressed(snapshot.data![index]);
-                        }));
-                  },
-                );
-              } else {
-                return const Center(
-                  child: Loader(),
-                );
-              }
-            },
+      body: RefreshIndicator(
+        key: _refreshIndicatorKey,
+        color: Colors.black,
+        backgroundColor: Colors.teal,
+        onRefresh: () async {
+          await products;
+          return Future<void>.delayed(const Duration(seconds: 3));
+        },
+        child: Center(
+          child: Expanded(
+            child: FutureBuilder<List<Product>>(
+              future: products,
+              builder: (context, AsyncSnapshot<List<Product>> snapshot) {
+                if (snapshot.hasData && snapshot.data != null) {
+                  return GridView.builder(
+                    itemCount: snapshot.data?.length,
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10),
+                    itemBuilder: (BuildContext context, int index) {
+                      return Gridcard(
+                          product: snapshot.data![index],
+                          index: index,
+                          onpressed: (() {
+                            onCardPressed(snapshot.data![index]);
+                          }));
+                    },
+                  );
+                } else {
+                  return const Center(
+                    child: Loader(),
+                  );
+                }
+              },
+            ),
           ),
         ),
       ),

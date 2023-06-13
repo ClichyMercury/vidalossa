@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class Loader extends StatelessWidget {
   const Loader({super.key, this.scale = 1});
@@ -9,9 +10,8 @@ class Loader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Transform.scale(
       scale: scale,
-      child: const CircularProgressIndicator(
+      child: const SpinKitWaveSpinner(
         color: Colors.black,
-        semanticsLabel: "Circular Progress Bar",
       ),
     );
   }

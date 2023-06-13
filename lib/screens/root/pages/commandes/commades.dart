@@ -23,6 +23,12 @@ class _CommandesState extends State<Commandes> {
   double destLong = 5.352275;
   double destLat = -3.983548;
 
+  @override
+  void initState() {
+    getLocation();
+    super.initState();
+  }
+
   void getLocation() async {
     await Geolocator.checkPermission();
     await Geolocator.requestPermission();
@@ -99,17 +105,6 @@ class _CommandesState extends State<Commandes> {
                 ))
           ],
         )),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            getLocation();
-          },
-          backgroundColor: Colors.teal,
-          child: const Icon(
-            LineAwesomeIcons.search_location,
-            color: Colors.black,
-          ),
-        ),
       ),
     );
   }
