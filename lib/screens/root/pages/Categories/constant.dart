@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:vidalossa/screens/root/pages/Categories/ProductsTypes/sport_articles.dart';
+import 'package:vidalossa/screens/root/pages/Categories/ProductsTypes/video_games.dart';
 import '../home/viewAll.dart';
 import 'ProductsTypes/baby_articles.dart';
 import 'ProductsTypes/beauty_articles.dart';
@@ -7,6 +9,7 @@ import 'ProductsTypes/electronics.dart';
 import 'ProductsTypes/farmers.dart';
 import 'ProductsTypes/houses.dart';
 import 'ProductsTypes/men_style.dart';
+import 'ProductsTypes/Phones.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -96,7 +99,7 @@ final categoryList = [
         "https://cdn.pixabay.com/photo/2014/03/22/22/17/phone-292994__480.jpg",
     category: "Phones",
     discount: 10,
-    page: ViewAll(),
+    page: Phones(),
   ),
   CategoryModal(
     image:
@@ -131,7 +134,7 @@ final categoryList = [
         'https://cdn.pixabay.com/photo/2016/08/18/12/20/xbox-1602822__480.jpg',
     category: "Video Game",
     discount: 10,
-    page: ViewAll(),
+    page: VideoGames(),
   ),
   CategoryModal(
     image:
@@ -152,7 +155,7 @@ final categoryList = [
         'https://cdn.pixabay.com/photo/2020/07/06/07/11/baseball-5375817__480.jpg',
     category: "Sport Articles",
     discount: 10,
-    page: ViewAll(),
+    page: SportArticles(),
   ),
   CategoryModal(
     image:

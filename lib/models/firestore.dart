@@ -111,8 +111,7 @@ class FirestoreUtil {
     return [];
   }
 
-  static Future<List<Product>> getCarArticlesProducts(
-      List<String>? ids) async {
+  static Future<List<Product>> getCarArticlesProducts(List<String>? ids) async {
     try {
       final productRef = FirebaseFirestore.instance
           .collection('categories')
@@ -135,8 +134,7 @@ class FirestoreUtil {
     return [];
   }
 
-  static Future<List<Product>> getElectronicsProducts(
-      List<String>? ids) async {
+  static Future<List<Product>> getElectronicsProducts(List<String>? ids) async {
     try {
       final productRef = FirebaseFirestore.instance
           .collection('categories')
@@ -159,8 +157,7 @@ class FirestoreUtil {
     return [];
   }
 
-  static Future<List<Product>> getFarmersProducts(
-      List<String>? ids) async {
+  static Future<List<Product>> getFarmersProducts(List<String>? ids) async {
     try {
       final productRef = FirebaseFirestore.instance
           .collection('categories')
@@ -183,8 +180,7 @@ class FirestoreUtil {
     return [];
   }
 
-  static Future<List<Product>> getHousesProducts(
-      List<String>? ids) async {
+  static Future<List<Product>> getHousesProducts(List<String>? ids) async {
     try {
       final productRef = FirebaseFirestore.instance
           .collection('categories')
@@ -207,12 +203,81 @@ class FirestoreUtil {
     return [];
   }
 
-  static Future<List<Product>> getMenStyleProducts(
-      List<String>? ids) async {
+  static Future<List<Product>> getMenStyleProducts(List<String>? ids) async {
     try {
       final productRef = FirebaseFirestore.instance
           .collection('categories')
           .doc('men_style')
+          .collection('products')
+          .withConverter<Product>(
+              fromFirestore: (snapshot, _) =>
+                  Product.fromJson(snapshot.data()!),
+              toFirestore: (product, _) => product.toJson());
+      QuerySnapshot<Product> productDoc;
+      if (ids != null && ids.isNotEmpty) {
+        productDoc = await productRef.where('id', whereIn: ids).get();
+      } else {
+        productDoc = await productRef.get();
+      }
+      return productDoc.docs.map((e) => e.data()).toList();
+    } on FirebaseException catch (e, stackTrace) {
+      log("Error getting products", stackTrace: stackTrace, error: e);
+    }
+    return [];
+  }
+
+  static Future<List<Product>> getPhonesProducts(List<String>? ids) async {
+    try {
+      final productRef = FirebaseFirestore.instance
+          .collection('categories')
+          .doc('phones')
+          .collection('products')
+          .withConverter<Product>(
+              fromFirestore: (snapshot, _) =>
+                  Product.fromJson(snapshot.data()!),
+              toFirestore: (product, _) => product.toJson());
+      QuerySnapshot<Product> productDoc;
+      if (ids != null && ids.isNotEmpty) {
+        productDoc = await productRef.where('id', whereIn: ids).get();
+      } else {
+        productDoc = await productRef.get();
+      }
+      return productDoc.docs.map((e) => e.data()).toList();
+    } on FirebaseException catch (e, stackTrace) {
+      log("Error getting products", stackTrace: stackTrace, error: e);
+    }
+    return [];
+  }
+
+  static Future<List<Product>> getSportArticlesProducts(
+      List<String>? ids) async {
+    try {
+      final productRef = FirebaseFirestore.instance
+          .collection('categories')
+          .doc('sport_article')
+          .collection('products')
+          .withConverter<Product>(
+              fromFirestore: (snapshot, _) =>
+                  Product.fromJson(snapshot.data()!),
+              toFirestore: (product, _) => product.toJson());
+      QuerySnapshot<Product> productDoc;
+      if (ids != null && ids.isNotEmpty) {
+        productDoc = await productRef.where('id', whereIn: ids).get();
+      } else {
+        productDoc = await productRef.get();
+      }
+      return productDoc.docs.map((e) => e.data()).toList();
+    } on FirebaseException catch (e, stackTrace) {
+      log("Error getting products", stackTrace: stackTrace, error: e);
+    }
+    return [];
+  }
+
+  static Future<List<Product>> getVideoGamesProducts(List<String>? ids) async {
+    try {
+      final productRef = FirebaseFirestore.instance
+          .collection('categories')
+          .doc('video_games')
           .collection('products')
           .withConverter<Product>(
               fromFirestore: (snapshot, _) =>
