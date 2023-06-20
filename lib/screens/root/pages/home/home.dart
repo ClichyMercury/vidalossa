@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:vidalossa/coponents/elevatedButton.dart';
@@ -5,7 +6,10 @@ import 'package:vidalossa/screens/root/pages/home/promotion.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../../../models/product.dart';
 import '../Categories/ProductsTypes/electronics.dart';
+import '../Categories/ProductsTypes/houses.dart';
 import '../Categories/ProductsTypes/men_style.dart';
+import '../Categories/ProductsTypes/sport_articles.dart';
+import '../Categories/ProductsTypes/video_games.dart';
 import 'discount.dart';
 import 'viewAll.dart';
 import '../../../../coponents/scrollList.dart';
@@ -13,10 +17,21 @@ import '../../../../coponents/scrollList.dart';
 TextEditingController searchCrtl = TextEditingController();
 FocusNode searchNode = FocusNode();
 
-class Home extends StatelessWidget {
-  Home({super.key});
+class Home extends StatefulWidget {
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
   Future<List<Product>>? products;
+
   final data = [1, 2];
+
+  String? searchKey;
+
+  Stream? streamQuery;
 
   @override
   Widget build(BuildContext context) {
@@ -27,43 +42,33 @@ class Home extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Container(
-                child: Row(
-                  children: [
-                    Container(
-                      height: 45.0,
-                      width: MediaQuery.of(context).size.width * 0.93,
-                      decoration: BoxDecoration(
-                        color: CustumTheme.lightTeal,
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      child: Container(
-                        height: 45,
-                        width: 290.0,
-                        child: TextField(
-                          showCursor: true,
-                          focusNode: searchNode,
-                          textInputAction: TextInputAction.search,
-                          autocorrect: false,
-                          controller: searchCrtl,
-                          textAlignVertical: TextAlignVertical.center,
-                          obscureText: false,
-                          keyboardType: TextInputType.text,
-                          decoration: InputDecoration(
-                              prefixIcon: Icon(
-                                LineAwesomeIcons.search,
-                                color: Colors.black,
-                              ),
-                              enabled: false,
-                              border: InputBorder.none,
-                              hintText: "search",
-                              hintStyle:
-                                  TextStyle(fontSize: 15, color: Colors.white)),
-                        ),
-                      ),
-                    ),
-                  ],
+              SearchBar(
+                leading: const Icon(
+                  LineAwesomeIcons.search,
+                  color: Colors.black,
                 ),
+                onChanged: (value) {
+                  setState(() {
+                    searchKey = value;
+                    streamQuery = FirebaseFirestore.instance
+                        .collection('product')
+                        .where('title', isGreaterThanOrEqualTo: searchKey)
+                        .where('title', isLessThan: searchKey! + 'z')
+                        .snapshots();
+                  });
+                },
+                onTap: () {},
+                elevation: MaterialStateProperty.all<double>(0),
+                shape: MaterialStateProperty.all(RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15))),
+                focusNode: searchNode,
+                controller: searchCrtl,
+                hintText: "Search",
+                hintStyle: MaterialStateProperty.all<TextStyle>(
+                    const TextStyle(fontSize: 15, color: Colors.black)),
+                backgroundColor:
+                    MaterialStateProperty.all<Color>(CustumTheme.lightTeal),
+                constraints: const BoxConstraints(maxHeight: 45),
               ),
               SizedBox(height: 20),
               Discount(
@@ -91,7 +96,7 @@ class Home extends StatelessWidget {
                   ListView(
                     physics: BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
-                    children: [
+                    children: const [
                       ScrollList(
                         string: "Phones",
                         touch: ViewAll(),
@@ -106,7 +111,7 @@ class Home extends StatelessWidget {
                       ),
                       ScrollList(
                         string: "Sport Articles",
-                        touch: ViewAll(),
+                        touch: SportArticles(),
                       ),
                     ],
                   )
@@ -119,47 +124,50 @@ class Home extends StatelessWidget {
                   children: [
                     Text(
                       "Popular",
-                 style: TextStyle(color: Colors.black, fontSize: 20),
+                      style: TextStyle(color: Colors.black, fontSize: 20),
                     ),
                     TextButton(onPressed: () {}, child: Text(''))
                   ],
                 ),
               ),
-              Container(
+              SizedBox(
                 height: 130,
                 child: Stack(children: [
                   ListView(
-                    physics: BouncingScrollPhysics(),
+                    physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
-                    children: [
+                    children: const [
                       PrimeLIst(
+                        touch: Houses(),
                         data:
                             "assets/images/kisspng-product-design-lighting-angle-philips-bulb-3d-model-free-5b723da22975b3.4917279515342135381698.png",
                         text: 'Reduction for Domotics',
                         textColor: Colors.black,
-                        POurcentage: '27%',
+                        pourcentage: '27%',
                       ),
                       SizedBox(width: 10),
                       PrimeLIst(
+                        touch: VideoGames(),
                         data:
                             "assets/images/kisspng-oculus-rift-virtual-reality-headset-htc-vive-oculu-vr-headset-5ab9e87a6558e8.9287833015221331144151.png",
                         text: 'Gaming for all',
                         textColor: Colors.white,
-                        POurcentage: 'Up to 35%',
+                        pourcentage: 'Up to 35%',
                       ),
                       SizedBox(width: 10),
                       PrimeLIst(
+                        touch: Electronics(),
                         data:
                             "assets/images/kisspng-laptop-tablet-computer-computer-monitor-smartphone-smartphone-tablet-app-show-5a7db44239bd87.6150444015181875862365.png",
                         text: 'Last electronis ',
                         textColor: Colors.white,
-                        POurcentage: 'Up to 35%',
+                        pourcentage: 'Up to 35%',
                       ),
                     ],
                   )
                 ]),
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Mainbutton(
                 onTap: () {
                   Navigator.push(context,
@@ -169,9 +177,7 @@ class Home extends StatelessWidget {
                 btnColor: CustumTheme.Teal,
                 loading: false,
               ),
-              SizedBox(
-                height: 350,
-              )
+              const SizedBox(height: 350),
             ],
           ),
         ),

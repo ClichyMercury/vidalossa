@@ -8,9 +8,8 @@ import 'package:vidalossa/screens/root/pages/home/home.dart';
 import 'package:vidalossa/screens/root/pages/profile/profile.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../auth/appState.dart';
+import '../../coponents/MyCustumAppBar.dart';
 import '../../coponents/alertDialog.dart';
-import '../chart/chart_view.dart';
-import '../chat/chat_screen.dart';
 
 class BaseApp extends StatefulWidget {
   const BaseApp({
@@ -75,35 +74,7 @@ class _BaseAppState extends State<BaseApp> {
         child: ClipRect(
           child: Scaffold(
             extendBody: true,
-            appBar: AppBar(
-              leading: IconButton(
-                  onPressed: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (builder) => ChatScreen()));
-                  },
-                  icon: Icon(
-                    Icons.message,
-                    color: Colors.black,
-                  )),
-              title: Image.asset(
-                  "assets/images/LogoSample_ByTailorBrands-removebg-preview (1).png"),
-              centerTitle: true,
-              backgroundColor: CustumTheme.BgightTeal,
-              elevation: 0,
-              actions: [
-                IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (builder) => const ChartView()));
-                    },
-                    icon: Icon(
-                      Icons.shopping_cart,
-                      color: Colors.black,
-                    ))
-              ],
-            ),
+            appBar: myCustumAppBar(context),
             body: IndexedStack(
               index: currentIndex,
               children: screens,

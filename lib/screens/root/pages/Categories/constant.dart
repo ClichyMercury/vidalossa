@@ -10,6 +10,7 @@ import 'ProductsTypes/farmers.dart';
 import 'ProductsTypes/houses.dart';
 import 'ProductsTypes/men_style.dart';
 import 'ProductsTypes/Phones.dart';
+import 'ProductsTypes/women_style.dart';
 import 'categoryModal.dart';
 
 const kPrimaryColor = Color(0xFFFF8084);
@@ -148,7 +149,7 @@ final categoryList = [
         'https://cdn.pixabay.com/photo/2017/08/05/00/12/girl-2581913__480.jpg',
     category: "Women Style",
     discount: 10,
-    page: ViewAll(),
+    page: WomenStyle(),
   ),
   CategoryModal(
     image:

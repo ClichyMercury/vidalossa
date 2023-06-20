@@ -62,8 +62,9 @@ class _GridcardState extends State<Gridcard> {
                     ),
                   ),
                   Text(
-                    widget.product.price.toString(),
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                    '\$ ${widget.product.price}',
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w900),
                   )
                 ],
               ),

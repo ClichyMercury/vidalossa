@@ -154,7 +154,7 @@ class _ProductScreenState extends State<ProductScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              "USD ${widget.product.price}",
+                              "\$ ${widget.product.price}",
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             Row(

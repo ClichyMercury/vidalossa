@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:vidalossa/auth/appState.dart';
 import 'package:vidalossa/screens/connection/connection_page.dart';
 import 'package:vidalossa/screens/root/root.dart';
+import '../screens/connection/NoConnectionPage.dart';
 
 class LandingPage extends StatelessWidget {
+  const LandingPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthBase>(context, listen: false);
@@ -15,7 +18,7 @@ class LandingPage extends StatelessWidget {
         if (snapshot.connectionState == ConnectionState.active) {
           final User? user = snapshot.data;
           if (user == null) {
-            return ConnectionPage();
+            return const ConnectionPage();
           }
           return const BaseApp();
         } else if (snapshot.connectionState == ConnectionState.waiting) {
@@ -25,10 +28,7 @@ class LandingPage extends StatelessWidget {
             ),
           );
         }
-        return Scaffold(
-            body: Center(
-          child: Text(" No Connection"),
-        ));
+        return const NoConnection();
       }),
     );
   }
