@@ -76,7 +76,7 @@ class _CommandesState extends State<Commandes> {
                       height: 40.0,
                       point: LatLng(latitude, longitude),
                       builder: (BuildContext context) => const Icon(
-                          LineAwesomeIcons.location_arrow,
+                          Icons.location_on,
                           size: 40.0,
                           color: Colors.black),
                     ),

@@ -10,6 +10,7 @@ import '../Categories/ProductsTypes/houses.dart';
 import '../Categories/ProductsTypes/men_style.dart';
 import '../Categories/ProductsTypes/sport_articles.dart';
 import '../Categories/ProductsTypes/video_games.dart';
+import '../search/SearchScreen.dart';
 import 'discount.dart';
 import 'viewAll.dart';
 import '../../../../coponents/scrollList.dart';
@@ -57,7 +58,10 @@ class _HomeState extends State<Home> {
                         .snapshots();
                   });
                 },
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => SearchScreen()));
+                },
                 elevation: MaterialStateProperty.all<double>(0),
                 shape: MaterialStateProperty.all(RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15))),

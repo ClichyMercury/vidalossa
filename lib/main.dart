@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
-  print("Handling a background message: ${message.messageId}");
+  if (kDebugMode) {
+    print("Handling a background message: ${message.messageId}");
+  }
 }
 
 void main() async {
@@ -22,8 +25,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  NotificationSettings settings = await _firebaseMessaging.requestPermission(
+  FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
+  NotificationSettings settings = await firebaseMessaging.requestPermission(
     alert: true,
     announcement: true,
     badge: true,
@@ -32,7 +35,7 @@ void main() async {
     provisional: false,
     sound: true,
   );
-  await _firebaseMessaging.setForegroundNotificationPresentationOptions(
+  await firebaseMessaging.setForegroundNotificationPresentationOptions(
     alert: true,
     badge: true,
     sound: true,
@@ -79,7 +82,7 @@ class MyApp extends StatelessWidget {
             fontFamily: 'Inder',
             primarySwatch: Palette.greenToDark,
           ),
-          home: LandingPage(),
+          home: const LandingPage(),
         ),
       ),
     );
