@@ -1,10 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:vidalossa/coponents/elevatedButton.dart';
+import 'package:vidalossa/Payments/PaymentGateway.dart';
+import 'package:vidalossa/widgets/elevatedButton.dart';
 import 'package:vidalossa/models/cart.dart';
 import 'package:vidalossa/screens/chart/list_card.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
-import '../../coponents/loader.dart';
+import '../../widgets/loader.dart';
 import '../../models/firestore.dart';
 import '../../models/product.dart';
 import '../product/productScreen.dart';
@@ -51,7 +52,7 @@ class _ChartViewState extends State<ChartView> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(
+          icon: const Icon(
             Icons.arrow_back_ios,
             color: Colors.black,
           ),
@@ -59,7 +60,7 @@ class _ChartViewState extends State<ChartView> {
             Navigator.of(context).pop();
           },
         ),
-        title: Text(
+        title: const Text(
           "Cart",
           style: TextStyle(
               color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),
@@ -69,7 +70,7 @@ class _ChartViewState extends State<ChartView> {
         future: cart,
         builder: (context, AsyncSnapshot<List<Cart>> snapshot) {
           if (snapshot.data != null && snapshot.data!.isEmpty) {
-            return Center(
+            return const Center(
                 child: Icon(
               Icons.add_shopping_cart,
               size: 75,
@@ -83,8 +84,8 @@ class _ChartViewState extends State<ChartView> {
                     ListView.builder(
                       scrollDirection: Axis.vertical,
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.symmetric(vertical: 30),
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(vertical: 30),
                       itemCount: carts.length,
                       itemBuilder: (context, index) {
                         return ListCard(
@@ -109,7 +110,7 @@ class _ChartViewState extends State<ChartView> {
                             padding: const EdgeInsets.only(top: 20),
                             child: Row(
                               children: [
-                                Text(
+                                const Text(
                                   "Total : ",
                                   style: TextStyle(
                                       fontSize: 17,
@@ -118,7 +119,7 @@ class _ChartViewState extends State<ChartView> {
                                 const Spacer(),
                                 Text(
                                   "${FirestoreUtil.getCartTotal(snapshot.data!).toString()} (USD)",
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.bold),
                                 ),
@@ -129,10 +130,16 @@ class _ChartViewState extends State<ChartView> {
                       ),
                     ),
                     Container(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 20, horizontal: 30),
                       child: Mainbutton(
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const PaymentGateway('Payments')));
+                        },
                         text: "CHECKOUT",
                         btnColor: CustumTheme.Teal,
                         loading: false,

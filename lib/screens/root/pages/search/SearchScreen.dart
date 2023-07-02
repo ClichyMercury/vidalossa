@@ -1,6 +1,6 @@
 import 'package:firestore_search/firestore_search.dart';
 import 'package:flutter/material.dart';
-import 'package:vidalossa/coponents/loader.dart';
+import 'package:vidalossa/widgets/loader.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 
 import '../../../../models/dataModels.dart';

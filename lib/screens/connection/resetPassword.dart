@@ -1,13 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:vidalossa/coponents/elevatedButton.dart';
-import 'package:vidalossa/coponents/textfield.dart';
+import 'package:vidalossa/widgets/elevatedButton.dart';
+import 'package:vidalossa/widgets/textfield.dart';
 
 import '../../auth/appState.dart';
 import '../../auth/show_exception_alert.dart';
-import '../../coponents/alertDialog.dart';
-import '../../coponents/resetPasswordAlertDialog.dart';
+import '../../widgets/alertDialog.dart';
+import '../../widgets/resetPasswordAlertDialog.dart';
 import '../../utils/custum_theme.dart';
 
 TextEditingController emailCtrl = TextEditingController();

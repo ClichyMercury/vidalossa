@@ -8,8 +8,8 @@ import 'package:vidalossa/screens/root/pages/home/home.dart';
 import 'package:vidalossa/screens/root/pages/profile/profile.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../auth/appState.dart';
-import '../../coponents/MyCustumAppBar.dart';
-import '../../coponents/alertDialog.dart';
+import '../../widgets/MyCustumAppBar.dart';
+import '../../widgets/alertDialog.dart';
 
 class BaseApp extends StatefulWidget {
   const BaseApp({

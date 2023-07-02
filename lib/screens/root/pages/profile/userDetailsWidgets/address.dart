@@ -2,10 +2,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:vidalossa/coponents/alertDialog.dart';
-import 'package:vidalossa/coponents/loader.dart';
+import 'package:vidalossa/widgets/alertDialog.dart';
+import 'package:vidalossa/widgets/loader.dart';
 
-import '../../../../../coponents/elevatedButton.dart';
+import '../../../../../widgets/elevatedButton.dart';
 import '../../../../../data/databaseManager.dart';
 import '../../../../../utils/custum_theme.dart';
 

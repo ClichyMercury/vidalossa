@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/address.dart';
 import 'package:vidalossa/screens/root/pages/profile/userDetailsWidgets/details.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
-import 'package:vidalossa/coponents/elevatedButton.dart';
-import '../../../../../coponents/alertDialog.dart';
+import 'package:vidalossa/widgets/elevatedButton.dart';
+import '../../../../../widgets/alertDialog.dart';
 /* import '../../../../connection/connection_page.dart'; */
 import '../card.dart';
 

@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
-import 'package:vidalossa/coponents/elevatedButton.dart';
+import 'package:vidalossa/widgets/elevatedButton.dart';
 import 'package:vidalossa/screens/root/pages/home/promotion.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../../../models/product.dart';
@@ -13,7 +13,7 @@ import '../Categories/ProductsTypes/video_games.dart';
 import '../search/SearchScreen.dart';
 import 'discount.dart';
 import 'viewAll.dart';
-import '../../../../coponents/scrollList.dart';
+import '../../../../widgets/scrollList.dart';
 
 TextEditingController searchCrtl = TextEditingController();
 FocusNode searchNode = FocusNode();

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vidalossa/coponents/loader.dart';
+import 'package:vidalossa/widgets/loader.dart';
 
 class Mainbutton extends StatelessWidget {
   final Function() onTap;

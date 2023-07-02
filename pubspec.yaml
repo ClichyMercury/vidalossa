@@ -55,6 +55,12 @@ dependencies:
   firebase_messaging: ^14.6.1
   flutter_spinkit: ^5.2.0
   firestore_search: ^0.2.0
+  flutterwave: ^1.0.3
+  webview_flutter: ^2.0.2
+  modal_bottom_sheet: ^2.1.0
+  flutter_inappwebview: ^5.7.2+3
+  uuid: ^3.0.7
+  fluttertoast: ^8.0.8
 
 dev_dependencies:
   flutter_test:

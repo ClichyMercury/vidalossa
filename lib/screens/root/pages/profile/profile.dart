@@ -8,8 +8,8 @@ import 'package:vidalossa/screens/root/pages/profile/profileWidgets/reviews.dart
 import 'package:vidalossa/screens/root/pages/profile/profileWidgets/userDetails.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../../../auth/appState.dart';
-import '../../../../coponents/alertDialog.dart';
-import '../../../../coponents/elevatedButton.dart';
+import '../../../../widgets/alertDialog.dart';
+import '../../../../widgets/elevatedButton.dart';
 import 'options.dart';
 
 bool _isLoading = false;

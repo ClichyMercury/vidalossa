@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../../coponents/Grid_card.dart';
-import '../../../../../coponents/MyCustumAppBar.dart';
-import '../../../../../coponents/loader.dart';
+import '../../../../../widgets/Grid_card.dart';
+import '../../../../../widgets/MyCustumAppBar.dart';
+import '../../../../../widgets/loader.dart';
 import '../../../../../models/firestore.dart';
 import '../../../../../models/product.dart';
 import '../../../../../utils/custum_theme.dart';
@@ -45,37 +45,39 @@ class _WomenStyleState extends State<WomenStyle> {
           await products;
           return Future<void>.delayed(const Duration(seconds: 3));
         },
-        child: Center(
-          child: Expanded(
-            child: FutureBuilder<List<Product>>(
-              future: products,
-              builder: (context, AsyncSnapshot<List<Product>> snapshot) {
-                if (snapshot.hasData && snapshot.data != null) {
-                  return GridView.builder(
-                    itemCount: snapshot.data?.length,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 10,
-                            crossAxisSpacing: 10),
-                    itemBuilder: (BuildContext context, int index) {
-                      return Gridcard(
-                          product: snapshot.data![index],
-                          index: index,
-                          onpressed: (() {
-                            onCardPressed(snapshot.data![index]);
-                          }));
-                    },
-                  );
-                } else {
-                  return const Center(
-                    child: Loader(),
-                  );
-                }
-              },
+        child: Column(
+          children: [
+            Expanded(
+              child: FutureBuilder<List<Product>>(
+                future: products,
+                builder: (context, AsyncSnapshot<List<Product>> snapshot) {
+                  if (snapshot.hasData && snapshot.data != null) {
+                    return GridView.builder(
+                      itemCount: snapshot.data?.length,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 10,
+                              crossAxisSpacing: 10),
+                      itemBuilder: (BuildContext context, int index) {
+                        return Gridcard(
+                            product: snapshot.data![index],
+                            index: index,
+                            onpressed: (() {
+                              onCardPressed(snapshot.data![index]);
+                            }));
+                      },
+                    );
+                  } else {
+                    return const Center(
+                      child: Loader(),
+                    );
+                  }
+                },
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

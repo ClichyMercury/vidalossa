@@ -1,14 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:vidalossa/coponents/PWtextfield.dart';
-import 'package:vidalossa/coponents/elevatedButton.dart';
-import 'package:vidalossa/coponents/textfield.dart';
+import 'package:vidalossa/widgets/PWtextfield.dart';
+import 'package:vidalossa/widgets/elevatedButton.dart';
+import 'package:vidalossa/widgets/textfield.dart';
 import 'package:vidalossa/screens/connection/register_page.dart';
 import 'package:vidalossa/screens/connection/resetPassword.dart';
 import '../../auth/appState.dart';
 import '../../auth/show_exception_alert.dart';
-import '../../coponents/alertDialog.dart';
+import '../../widgets/alertDialog.dart';
 import '../../utils/custum_theme.dart';
 
 class ConnectionPage extends StatefulWidget {
