@@ -5,7 +5,7 @@ import 'package:vidalossa/widgets/elevatedButton.dart';
 import 'package:vidalossa/widgets/textfield.dart';
 
 import '../../auth/appState.dart';
-import '../../auth/show_exception_alert.dart';
+import '../../widgets/show_exception_alert.dart';
 import '../../widgets/alertDialog.dart';
 import '../../widgets/resetPasswordAlertDialog.dart';
 import '../../utils/custum_theme.dart';

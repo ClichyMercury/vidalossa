@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+//import 'package:url_launcher/url_launcher.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:vidalossa/screens/product/ProductSize.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
@@ -28,7 +28,7 @@ class _ProductScreenState extends State<ProductScreen> {
     });
   }
 
-  openwhatsapp() async {
+ /*  openwhatsapp() async {
     var whatsapp = "+2250101214200";
     final Uri whatsappURl_android = Uri.parse(
         "https://wa.me/$whatsapp?text=${Uri.parse("Bonjour J'ai vu votre annonce sur Vidalossa et je voudrais passer commande !")}");
@@ -53,7 +53,7 @@ class _ProductScreenState extends State<ProductScreen> {
             .showSnackBar(SnackBar(content: new Text("whatsapp no installed")));
       }
     }
-  }
+  } */
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +106,7 @@ class _ProductScreenState extends State<ProductScreen> {
                         ),
                       ),
                     ),
-                    Positioned(
+                    /* Positioned(
                       bottom: 10,
                       right: 10,
                       child: Container(
@@ -122,7 +122,7 @@ class _ProductScreenState extends State<ProductScreen> {
                           },
                         ),
                       ),
-                    )
+                    ) */
                   ],
                 ),
                 Padding(

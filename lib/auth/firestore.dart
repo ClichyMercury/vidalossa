@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:vidalossa/models/product.dart';
-import 'cart.dart';
+import '../models/cart.dart';
 
 class FirestoreUtil {
   static const String productCollection = 'product';

@@ -23,38 +23,48 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   @override
+  void initState() {
+    super.initState();
+  }
+
+  final user = FirebaseAuth.instance.currentUser;
+  Future<void> _signOut() async {
+    try {
+      setState(() => _isLoading = true);
+      final auth = Provider.of<AuthBase>(context, listen: false);
+      await auth.signOut();
+    } catch (e) {
+      print(e.toString());
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final didRequestSignOut = await showAlertDialog(
+      context,
+      title: "Logout",
+      content: "Are you sure you want logout ?",
+      cancelActionText: 'Cancel',
+      defaultActionText: "Logout",
+    );
+    if (didRequestSignOut == true) {
+      _signOut();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
+    final auth = Provider.of<AuthBase>(context, listen: false);
 
     // Name, email address, and profile photo URL
-    final name = user!.displayName;
-    final email = user.email;
-    final photoUrl = user.photoURL;
+    final uSname = user!.displayName;
+    final uSemail = user!.email;
+    final uSphotoUrl = user!.photoURL;
 
-    Future<void> _signOut() async {
-      try {
-        setState(() => _isLoading = true);
-        final auth = Provider.of<AuthBase>(context, listen: false);
-        await auth.signOut();
-      } catch (e) {
-        print(e.toString());
-      } finally {
-        setState(() => _isLoading = false);
-      }
-    }
-
-    Future<void> _confirmSignOut(BuildContext context) async {
-      final didRequestSignOut = await showAlertDialog(
-        context,
-        title: "Logout",
-        content: "Are you sure you want logout ?",
-        cancelActionText: 'Cancel',
-        defaultActionText: "Logout",
-      );
-      if (didRequestSignOut == true) {
-        _signOut();
-      }
-    }
+    final fSname = auth.userModel?.name;
+    final fSemail = auth.userModel?.email;
+    final fSphotoUrl = auth.userModel?.profilePic;
 
     return Scaffold(
       backgroundColor: CustumTheme.BgightTeal,
@@ -70,7 +80,8 @@ class _ProfileState extends State<Profile> {
                   height: 100,
                   width: 100,
                   child: CircleAvatar(
-                    backgroundImage: NetworkImage('${photoUrl}'),
+                    backgroundImage:
+                        NetworkImage('${fSphotoUrl}'),
                     radius: 100,
                   ),
                 ),
@@ -81,14 +92,14 @@ class _ProfileState extends State<Profile> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '${name}',
+                        '${fSname}',
                         style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                             color: Colors.black),
                       ),
                       Text(
-                        '${email}',
+                        '${fSemail}',
                         style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,

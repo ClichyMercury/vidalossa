@@ -6,7 +6,6 @@ import 'package:vidalossa/widgets/alertDialog.dart';
 import 'package:vidalossa/widgets/loader.dart';
 
 import '../../../../../widgets/elevatedButton.dart';
-import '../../../../../data/databaseManager.dart';
 import '../../../../../utils/custum_theme.dart';
 
 class SettingsForm extends StatefulWidget {
@@ -21,26 +20,6 @@ class _SettingsFormState extends State<SettingsForm> {
   final TextEditingController _birthdayController = TextEditingController();
   bool _isLoading = false;
   final user = FirebaseAuth.instance.currentUser;
-
-  List _userdetails = [];
-
-  @override
-  void initState() {
-    super.initState();
-    fecthdatabaseList();
-  }
-
-  fecthdatabaseList() async {
-    dynamic resultant = await databaseManager().getUserDetails();
-
-    if (resultant == null) {
-      print("Unable to retrive");
-    } else {
-      setState(() {
-        _userdetails = resultant;
-      });
-    }
-  }
 
   @override
   void dispose() {

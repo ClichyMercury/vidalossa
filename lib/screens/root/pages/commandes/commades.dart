@@ -61,13 +61,13 @@ class _CommandesState extends State<Commandes> {
           children: <Widget>[
             FlutterMap(
               options: MapOptions(center: tomtomHQ, zoom: 10.5),
-              layers: [
-                TileLayerOptions(
+              children: [
+                TileLayer(
                   urlTemplate: "https://api.tomtom.com/map/1/tile/basic/main/"
                       "{z}/{x}/{y}.png?key=VOTRE_CLE_TOMTOM",
                   additionalOptions: {"apiKey": apiKey},
                 ),
-                MarkerLayerOptions(
+                MarkerLayer(
                   markers: [
                     Marker(
                       rotateAlignment: Alignment.center,

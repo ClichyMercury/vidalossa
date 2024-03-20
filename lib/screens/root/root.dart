@@ -2,7 +2,7 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:vidalossa/screens/root/pages/Categories/category%20copy.dart';
+import 'package:vidalossa/screens/root/pages/Categories/category.dart';
 import 'package:vidalossa/screens/root/pages/commandes/commades.dart';
 import 'package:vidalossa/screens/root/pages/home/home.dart';
 import 'package:vidalossa/screens/root/pages/profile/profile.dart';

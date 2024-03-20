@@ -1,6 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import '../widgets/alertDialog.dart';
+import 'alertDialog.dart';
 
 Future<void> showExecptionALertDialog(
   BuildContext context, {

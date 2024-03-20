@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../screens/chart/chart_view.dart';
+import '../screens/cart/chart_view.dart';
 import '../screens/chat/chat_screen.dart';
 import '../utils/custum_theme.dart';
 

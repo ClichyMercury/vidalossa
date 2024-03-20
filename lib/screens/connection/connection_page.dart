@@ -7,7 +7,7 @@ import 'package:vidalossa/widgets/textfield.dart';
 import 'package:vidalossa/screens/connection/register_page.dart';
 import 'package:vidalossa/screens/connection/resetPassword.dart';
 import '../../auth/appState.dart';
-import '../../auth/show_exception_alert.dart';
+import '../../widgets/show_exception_alert.dart';
 import '../../widgets/alertDialog.dart';
 import '../../utils/custum_theme.dart';
 

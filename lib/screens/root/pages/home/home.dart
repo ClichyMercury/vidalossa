@@ -77,9 +77,9 @@ class _HomeState extends State<Home> {
               SizedBox(height: 20),
               Discount(
                 containerColor: Color(0xFFD17E7E),
-                poucentage: " 50 % ",
+                poucentage: "50%",
                 image: "assets/images/promo.png",
-                promo: "Get the special discount",
+                promo: "Sold",
                 container2Color: Color(0xFFD99B9B),
               ),
               SizedBox(height: 7.7),

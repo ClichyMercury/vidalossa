@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:vidalossa/Payments/PaymentGateway.dart';
 import 'package:vidalossa/widgets/elevatedButton.dart';
 import 'package:vidalossa/models/cart.dart';
-import 'package:vidalossa/screens/chart/list_card.dart';
+import 'package:vidalossa/screens/cart/list_card.dart';
 import 'package:vidalossa/utils/custum_theme.dart';
 import '../../widgets/loader.dart';
-import '../../models/firestore.dart';
+import '../../auth/firestore.dart';
 import '../../models/product.dart';
 import '../product/productScreen.dart';
 

@@ -41,12 +41,12 @@ dependencies:
   line_awesome_flutter: ^2.0.0
   latlong2: ^0.8.1
   http: ^0.13.5
-  flutter_map: ^2.2.0
+  flutter_map: ^3.0.0
   firebase_auth: ^4.2.2
   google_sign_in: ^5.4.4
   provider: ^6.0.5
   equatable: ^2.0.5
-  url_launcher: ^6.1.9
+ #url_launcher: ^6.1.9
   cloud_firestore: ^4.4.3
   json_annotation: ^4.8.0
   cached_network_image: ^3.2.3
@@ -61,6 +61,10 @@ dependencies:
   flutter_inappwebview: ^5.7.2+3
   uuid: ^3.0.7
   fluttertoast: ^8.0.8
+  image_picker: ^1.0.7
+  firebase_storage: ^11.6.7
+  shared_preferences: ^2.2.2
+  # connectivity_plus: ^6.0.1
 
 dev_dependencies:
   flutter_test:

@@ -6,7 +6,6 @@ import 'package:vidalossa/widgets/alertDialog.dart';
 import 'package:vidalossa/widgets/loader.dart';
 
 import '../../../../../widgets/elevatedButton.dart';
-import '../../../../../data/databaseManager.dart';
 import '../../../../../utils/custum_theme.dart';
 
 class adressForm extends StatefulWidget {
@@ -24,25 +23,12 @@ class _adressFormState extends State<adressForm> {
   bool _isLoading = false;
   final user = FirebaseAuth.instance.currentUser;
 
-  List _userAddress = [];
 
   @override
   void initState() {
     super.initState();
-    fecthdatabaseList();
   }
 
-  fecthdatabaseList() async {
-    dynamic resultant = await databaseManager().getUserAddress();
-
-    if (resultant == null) {
-      print("Unable to retrive");
-    } else {
-      setState(() {
-        _userAddress = resultant;
-      });
-    }
-  }
 
   @override
   void dispose() {
