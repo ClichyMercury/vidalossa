@@ -24,7 +24,7 @@ This project is an e-commerce application developed with Flutter and Firebase. I
 ![Product Page](assets/list_produit.jpeg)
 
 ### Product item
-![Product item](assets/produc_item.jpeg)
+![Product item](assets/produit_item.jpeg)
 
 ## Installation
 
