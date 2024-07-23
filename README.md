@@ -1,16 +1,70 @@
-# vidalossa
+# Vidalossa E-commerce Project
 
-A new Flutter project.
+## Description
 
-## Getting Started
+This project is an e-commerce application developed with Flutter and Firebase. It uses Provider for state management and Flutterwave for payments.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- User authentication (sign up, login, password reset)
+- Product display
+- Add products to cart
+- Online payment with Flutterwave
+- Order management
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Screenshots
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Home Page
+![Home Page](assets/page_acceuil.jpeg)
+
+### category Page
+![category Page](assets/category.jpeg)
+
+### Product Page
+![Product Page](assets/list_produit.jpeg)
+
+### Product item
+![Product item](assets/produc_item.jpeg)
+
+## Installation
+
+1. Clone the repository
+    ```bash
+    git clone https://github.com/clichymercury/vidalossa.git
+    ```
+2. Navigate to the project directory
+    ```bash
+    cd vidalossa
+    ```
+3. Install the dependencies
+    ```bash
+    flutter pub get
+    ```
+
+## Configuration
+
+1. Set up Firebase following the instructions on the Firebase website.
+2. Set up Flutterwave for online payments.
+3. Add the necessary configuration files (`google-services.json` for Android and `GoogleService-Info.plist` for iOS).
+
+## Usage
+
+1. Run the application
+    ```bash
+    flutter run
+    ```
+
+## Technologies Used
+
+- Flutter
+- Firebase
+- Provider
+- Flutterwave
+
+## Contributors
+
+- [Gaël Sassan](https://github.com/clichymercury)
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
