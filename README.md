@@ -43,6 +43,7 @@ Pour utiliser vos propres services :
 1. Créez un projet Firebase et lancez `flutterfire configure`.
 2. Mettez votre clé publique Stripe dans `assets/config/stripe.json`.
 3. Saisissez vos clés de test Flutterwave sur l'écran de paiement.
+4. Pour la carte, passez votre clé TomTom au lancement : `flutter run --dart-define=TOMTOM_API_KEY=votre_cle`.
 
 ## Organisation du code
 

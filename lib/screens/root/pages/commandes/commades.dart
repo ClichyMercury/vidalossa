@@ -13,7 +13,7 @@ class Commandes extends StatefulWidget {
 }
 
 class _CommandesState extends State<Commandes> {
-  final String apiKey = "VOTRE_CLE_TOMTOM";
+  static const String apiKey = String.fromEnvironment("TOMTOM_API_KEY");
   late StreamSubscription<Position> subscription;
   //Stream<Position> listener = positionListener();
   double longitude = 5.352299;
@@ -64,7 +64,7 @@ class _CommandesState extends State<Commandes> {
               children: [
                 TileLayer(
                   urlTemplate: "https://api.tomtom.com/map/1/tile/basic/main/"
-                      "{z}/{x}/{y}.png?key=VOTRE_CLE_TOMTOM",
+                      "{z}/{x}/{y}.png?key=$apiKey",
                   additionalOptions: {"apiKey": apiKey},
                 ),
                 MarkerLayer(
