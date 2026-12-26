@@ -1,70 +1,60 @@
-# Vidalossa E-commerce Project
+<div align="center">
 
-## Description
+  # Vidalossa
 
-This project is an e-commerce application developed with Flutter and Firebase. It uses Provider for state management and Flutterwave for payments.
+  **Une boutique en ligne sur mobile : catalogue, panier et paiement.**
 
-## Features
+  ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+  ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+  ![Firebase](https://img.shields.io/badge/Firebase-222222?style=flat-square&logo=firebase&logoColor=FFCA28)
+  ![Provider](https://img.shields.io/badge/Provider-1B4F8F?style=flat-square)
+  ![Flutterwave](https://img.shields.io/badge/Flutterwave-F5A623?style=flat-square)
+</div>
 
-- User authentication (sign up, login, password reset)
-- Product display
-- Add products to cart
-- Online payment with Flutterwave
-- Order management
+<p align="center">
+  <img src="assets/page_acceuil.jpeg" alt="Accueil : promotions et produits populaires" width="24%" />
+  <img src="assets/category.jpeg" alt="Catégories de produits" width="24%" />
+  <img src="assets/list_produit.jpeg" alt="Liste de produits" width="24%" />
+  <img src="assets/produit_item.jpeg" alt="Fiche d'un produit" width="24%" />
+</p>
 
-## Screenshots
+## Ce que fait l'app
 
-### Home Page
-![Home Page](assets/page_acceuil.jpeg)
+- **Compte** : inscription, connexion par e-mail ou avec Google, mot de passe oublié.
+- **Catalogue** : produits classés par catégorie, avec une fiche détaillée.
+- **Panier** : ajout de produits et calcul du total.
+- **Paiement** : intégration de Flutterwave.
+- **Messagerie et notifications** : avec Firestore et Firebase Cloud Messaging.
+- **Carte** : la position de l'utilisateur sur l'écran des commandes.
 
-### category Page
-![category Page](assets/category.jpeg)
+## Lancer l'app
 
-### Product Page
-![Product Page](assets/list_produit.jpeg)
+Le projet date de 2024 et demande un SDK Dart 2.19 ou plus récent, mais antérieur à la version 3.
 
-### Product item
-![Product item](assets/produit_item.jpeg)
+```sh
+git clone https://github.com/ClichyMercury/vidalossa.git
+cd vidalossa
+flutter pub get
+flutter run
+```
 
-## Installation
+Pour utiliser vos propres services :
 
-1. Clone the repository
-    ```bash
-    git clone https://github.com/clichymercury/vidalossa.git
-    ```
-2. Navigate to the project directory
-    ```bash
-    cd vidalossa
-    ```
-3. Install the dependencies
-    ```bash
-    flutter pub get
-    ```
+1. Créez un projet Firebase et lancez `flutterfire configure`.
+2. Mettez votre clé publique Stripe dans `assets/config/stripe.json`.
+3. Saisissez vos clés de test Flutterwave sur l'écran de paiement.
 
-## Configuration
+## Organisation du code
 
-1. Set up Firebase following the instructions on the Firebase website.
-2. Set up Flutterwave for online payments.
-3. Add the necessary configuration files (`google-services.json` for Android and `GoogleService-Info.plist` for iOS).
+```
+lib/
+├── auth/       Connexion et accès à Firestore
+├── models/     Produits, panier, utilisateur
+├── Payments/   Intégration de Flutterwave
+├── screens/    Écrans de l'app
+└── widgets/    Composants réutilisables
+```
 
-## Usage
+## Auteur
 
-1. Run the application
-    ```bash
-    flutter run
-    ```
-
-## Technologies Used
-
-- Flutter
-- Firebase
-- Provider
-- Flutterwave
-
-## Contributors
-
-- [Gaël Sassan](https://github.com/clichymercury)
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+**Gaël Sassan** : [gsdot.dev](https://gsdot.dev) · [GitHub](https://github.com/ClichyMercury)
